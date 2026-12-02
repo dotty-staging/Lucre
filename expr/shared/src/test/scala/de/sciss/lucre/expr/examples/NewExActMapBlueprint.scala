@@ -130,7 +130,7 @@ trait NewExActMapBlueprint {
   }
 
   def extractorTest(): Unit = {
-    (aSeq zip bSeq).map { tup =>
+    aSeq.zip(bSeq).map { tup =>
       tup._1
     }
   }

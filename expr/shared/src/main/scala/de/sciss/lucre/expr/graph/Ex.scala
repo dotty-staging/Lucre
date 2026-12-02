@@ -475,7 +475,7 @@ object Ex /*extends ExPlatform*/ {
         val s = f2.getScheme
         if (s == null) "null" else s
       }
-      val c = s1 compareTo s2
+      val c = s1.compareTo(s2)
       if (c != 0) return c
 
       val p1 = f1.getPath

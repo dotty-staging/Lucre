@@ -325,11 +325,11 @@ object Ancestor {
     override def toString = s"Ancestor.Map(tree=$full)"
 
     protected final def preOrdering: TOrdering[T, M] = new TOrdering[T, M] {
-      def compare(a: M, b: M)(implicit tx: T): Int = a.pre compare b.pre
+      def compare(a: M, b: M)(implicit tx: T): Int = a.pre.compare(b.pre)
     }
 
     protected final def postOrdering: TOrdering[T, M] = new TOrdering[T, M] {
-      def compare(a: M, b: M)(implicit tx: T): Int = a.post compare b.post
+      def compare(a: M, b: M)(implicit tx: T): Int = a.post.compare(b.post)
     }
 
     protected implicit object markFormat extends WritableFormat[T, M] {

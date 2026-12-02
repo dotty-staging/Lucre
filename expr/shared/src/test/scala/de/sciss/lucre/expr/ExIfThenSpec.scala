@@ -15,8 +15,8 @@ class ExIfThenSpec extends AnyFlatSpec with Matchers with CaptureConsoleOutput {
 
     val g = Graph {
       val cond    = "cond".attr[Boolean](false)
-      val resEx   = If (cond) Then         "hello-S"  Else         "world-S"
-      val resAct  = If (cond) Then PrintLn("hello-A") Else PrintLn("world-A")
+      val resEx   = If(cond).Then("hello-S").Else("world-S")
+      val resAct  = If(cond).Then(PrintLn("hello-A")).Else(PrintLn("world-A"))
 
       LoadBang() --> PrintLn("cond: " ++ cond.toStr)
       LoadBang() --> PrintLn(resEx)
