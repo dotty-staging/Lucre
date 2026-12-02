@@ -23,7 +23,7 @@ trait ExOpsCompile {
 
     tr.filter(z.isPowerOfTwo)
 
-    (aSq zip bSq).map { case ExTuple2(a, b) =>
+    aSq.zip(bSq).map { case ExTuple2(a, b) =>
       a ++ b
     }
 

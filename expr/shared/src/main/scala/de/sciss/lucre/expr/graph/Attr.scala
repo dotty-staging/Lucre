@@ -93,7 +93,7 @@ object Attr extends ProductReader[Attr[_]] {
         case Some(self) =>
           val objHead   = new StmObjAttrMapCellView[T](self.attr, head, tx)
           val objFull   = loop(objHead, firstSub, tail)
-          ctxFull orElse objFull
+          ctxFull.orElse(objFull)
         case None =>
           ctxFull
       }
@@ -103,7 +103,7 @@ object Attr extends ProductReader[Attr[_]] {
       ctx.selfOption match {
         case Some(self) =>
           val objFull = bridge.cellView(self, key)
-          ctxFull orElse objFull
+          ctxFull.orElse(objFull)
         case None =>
           ctxFull
       }

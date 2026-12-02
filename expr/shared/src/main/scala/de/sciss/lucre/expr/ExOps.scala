@@ -781,9 +781,9 @@ final class ExTuple2Ops[A, B](private val x: Ex[(A, B)]) extends AnyVal {
 final class SeqCompanionExOps(private val x: Seq.type) extends AnyVal {
   /** Currently implemented as a shorthand for `0 until n.map(_ => elem)` */
   def fill[A](n: Ex[Int])(elem: => Ex[A]): Ex[Seq[A]] =
-    (new IntLiteralExOps(0) until n).map(_ => elem)
+    new IntLiteralExOps(0).until(n).map(_ => elem)
 
   /** Currently implemented as a shorthand for `0 until n.map(elem)` */
   def tabulate[A](n: Ex[Int])(elem: Ex[Int] => Ex[A]): Ex[Seq[A]] =
-    (new IntLiteralExOps(0) until n).map(elem)
+    new IntLiteralExOps(0).until(n).map(elem)
 }
