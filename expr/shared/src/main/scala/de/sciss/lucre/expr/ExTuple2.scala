@@ -18,7 +18,7 @@ import de.sciss.lucre.expr.ExElem.{ProductReader, RefMapIn}
 import de.sciss.lucre.expr.graph.Ex
 import de.sciss.lucre.impl.IChangeEventImpl
 
-object ExTuple2 extends ProductReader[ExTuple2[_, _]] {
+object ExTuple2 extends ProductReader[ExTuple2[?, ?]] {
   private[lucre] final class Expanded[T <: Txn[T], T1, T2](val _1: IExpr[T, T1], val _2: IExpr[T, T2])
                                                           (implicit protected val targets: ITargets[T])
     extends IExpr[T, (T1, T2)] with IChangeEventImpl[T, (T1, T2)] {
@@ -45,7 +45,7 @@ object ExTuple2 extends ProductReader[ExTuple2[_, _]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExTuple2[_, _] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExTuple2[?, ?] = {
     require (arity == 2 && adj == 0)
     val _1 = in.readEx()
     val _2 = in.readEx()

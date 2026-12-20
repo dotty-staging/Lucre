@@ -29,7 +29,7 @@ object Expr /*extends expr.Ops*/ {
 
   object Const {
     def unapply[T <: Txn[T], A](expr: Expr[T, A]): Option[A] =
-      if (expr   .isInstanceOf[Const[_, _]]) {
+      if (expr   .isInstanceOf[Const[?, ?]]) {
         Some(expr.asInstanceOf[Const[T, A]].constValue)
       } else None
   }
@@ -45,7 +45,7 @@ object Expr /*extends expr.Ops*/ {
 
   object Program {
     def unapply[T <: Txn[T], A](expr: Expr[T, A]): Option[Ref[T, Ex[A]]] =
-      if (expr   .isInstanceOf[Program[_, _]]) {
+      if (expr   .isInstanceOf[Program[?, ?]]) {
         Some(expr.asInstanceOf[Program[T, A]].program)
       } else None
   }
@@ -57,9 +57,9 @@ object Expr /*extends expr.Ops*/ {
     def program: Ref[T, Ex[A]]
   }
 
-  def isConst   (expr: Expr[_, _]): Boolean = expr.isInstanceOf[Const     [_, _]]
-  def isVar     (expr: Expr[_, _]): Boolean = expr.isInstanceOf[lucre.Var [_, _]]
-  def isProgram (expr: Expr[_, _]): Boolean = expr.isInstanceOf[Program   [_, _]]
+  def isConst   (expr: Expr[?, ?]): Boolean = expr.isInstanceOf[Const     [?, ?]]
+  def isVar     (expr: Expr[?, ?]): Boolean = expr.isInstanceOf[lucre.Var [?, ?]]
+  def isProgram (expr: Expr[?, ?]): Boolean = expr.isInstanceOf[Program   [?, ?]]
 
   object Type {
     private lazy val _init: Unit = {
@@ -128,7 +128,7 @@ object Expr /*extends expr.Ops*/ {
         // to some erasure that scalac doesn't warn about
         // if (expr.isInstanceOf[Var[_]]) Some(expr.asInstanceOf[Var[T]]) else None
 
-        if (expr.isInstanceOf[lucre.Var[T, _]]) Some(expr.asInstanceOf[Var[T]]) else None
+        if (expr.isInstanceOf[lucre.Var[T, ?]]) Some(expr.asInstanceOf[Var[T]]) else None
       }
     }
 
@@ -138,7 +138,7 @@ object Expr /*extends expr.Ops*/ {
         // to some erasure that scalac doesn't warn about
         // if (expr.isInstanceOf[Var[_]]) Some(expr.asInstanceOf[Var[T]]) else None
 
-        if (expr.isInstanceOf[Expr.Program[T, _]]) Some(expr.asInstanceOf[Program[T]]) else None
+        if (expr.isInstanceOf[Expr.Program[T, ?]]) Some(expr.asInstanceOf[Program[T]]) else None
       }
     }
 

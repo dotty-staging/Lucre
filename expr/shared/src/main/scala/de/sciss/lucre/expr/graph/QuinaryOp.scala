@@ -19,7 +19,7 @@ import de.sciss.lucre.expr.ExElem.{ProductReader, RefMapIn}
 import de.sciss.lucre.impl.IChangeEventImpl
 import de.sciss.lucre.{Adjunct, Exec, IChangeEvent, IExpr, IPull, ITargets, ProductWithAdjuncts, Txn}
 
-object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
+object QuinaryOp extends ProductReader[QuinaryOp[?, ?, ?, ?, ?, ?]] {
   abstract class Op[A, B, C, D, E, F] extends Product {
     def apply(a: A, b: B, c: C, d: D, e: E): F
   }
@@ -36,8 +36,8 @@ object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
 
   // ---- numeric ----
 
-  object LinLin extends ProductReader[LinLin[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LinLin[_, _, _] = {
+  object LinLin extends ProductReader[LinLin[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LinLin[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _w  : Widen2[Any, Any, Any] = in.readAdjunct()
       val _num: NumFrac[Any]          = in.readAdjunct()
@@ -62,8 +62,8 @@ object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
     def adjuncts: List[Adjunct] = w :: num :: Nil
   }
 
-  object LinExp extends ProductReader[LinExp[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LinExp[_, _, _] = {
+  object LinExp extends ProductReader[LinExp[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LinExp[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _w  : Widen2[Any, Any, Any] = in.readAdjunct()
       val _num: NumDouble[Any]        = in.readAdjunct()
@@ -91,8 +91,8 @@ object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
     def adjuncts: List[Adjunct] = w :: num :: Nil
   }
 
-  object ExpLin extends ProductReader[ExpLin[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExpLin[_, _, _] = {
+  object ExpLin extends ProductReader[ExpLin[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExpLin[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _w  : Widen2[Any, Any, Any] = in.readAdjunct()
       val _num: NumDouble[Any]        = in.readAdjunct()
@@ -124,8 +124,8 @@ object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
     def adjuncts: List[Adjunct] = w :: num :: Nil
   }
 
-  object ExpExp extends ProductReader[ExpExp[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExpExp[_, _, _] = {
+  object ExpExp extends ProductReader[ExpExp[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExpExp[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _w  : Widen2[Any, Any, Any] = in.readAdjunct()
       val _num: NumDouble[Any]        = in.readAdjunct()
@@ -209,7 +209,7 @@ object QuinaryOp extends ProductReader[QuinaryOp[_, _, _, _, _, _]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): QuinaryOp[_, _, _, _, _, _] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): QuinaryOp[?, ?, ?, ?, ?, ?] = {
     require (arity == 6 && adj == 0)
     val _op = in.readProductT[Op[Any, Any, Any, Any, Any, Any]]()
     val _a  = in.readEx[Any]()

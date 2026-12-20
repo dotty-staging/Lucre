@@ -377,8 +377,8 @@ object Folder extends ProductReader[Ex[Folder]] {
     }
   }
 
-  object Append extends ProductReader[Append[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Append[_] = {
+  object Append extends ProductReader[Append[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Append[?] = {
       require (arity == 2 && adj == 1)
       val _in     = in.readEx[Folder]()
       val _elem   = in.readEx[Any]()
@@ -402,8 +402,8 @@ object Folder extends ProductReader[Ex[Folder]] {
     def adjuncts: List[Adjunct] = source :: Nil
   }
 
-  object Prepend extends ProductReader[Prepend[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Prepend[_] = {
+  object Prepend extends ProductReader[Prepend[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Prepend[?] = {
       require (arity == 2 && adj == 1)
       val _in   = in.readEx[Folder]()
       val _elem = in.readEx[Any]()

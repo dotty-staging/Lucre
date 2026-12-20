@@ -38,7 +38,7 @@ object MapObj extends Obj.Type {
       def format: ConstFormat[java.lang.String] = TFormat.String
     }
 
-    def apply(typeId: Int): Key[_] = (typeId: @switch) match {
+    def apply(typeId: Int): Key[?] = (typeId: @switch) match {
       case Int   .`typeId` => Int
       case Long  .`typeId` => Long
       case String.`typeId` => String

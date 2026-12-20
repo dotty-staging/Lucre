@@ -18,7 +18,7 @@ import de.sciss.lucre.expr.{Context, ITrigger}
 import de.sciss.lucre.impl.IEventImpl
 import de.sciss.lucre.{Exec, IEvent, IExpr, IPull, ITargets, Txn}
 
-object TBinaryOp extends ProductReader[TBinaryOp[_]] {
+object TBinaryOp extends ProductReader[TBinaryOp[?]] {
   sealed trait Op[A] extends Product {
     def apply(a: Boolean, b: A): Boolean
 
@@ -64,7 +64,7 @@ object TBinaryOp extends ProductReader[TBinaryOp[_]] {
       a.changed -/-> changed
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TBinaryOp[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TBinaryOp[?] = {
     require (arity == 3 && adj == 0)
     val _op = in.readProductT[Op[Any]]()
     val _a  = in.readTrig()

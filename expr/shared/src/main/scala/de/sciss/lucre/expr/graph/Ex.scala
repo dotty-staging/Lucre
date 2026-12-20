@@ -107,8 +107,8 @@ object Ex /*extends ExPlatform*/ {
 //    _initPlatform
   }
 
-  object MapExOption extends ProductReader[MapExOption[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapExOption[_, _] = {
+  object MapExOption extends ProductReader[MapExOption[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapExOption[?, ?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Option[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -131,8 +131,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object MapExSeq extends ProductReader[MapExSeq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapExSeq[_, _] = {
+  object MapExSeq extends ProductReader[MapExSeq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapExSeq[?, ?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Seq[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -155,8 +155,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object MapActOption extends ProductReader[MapActOption[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapActOption[_] = {
+  object MapActOption extends ProductReader[MapActOption[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapActOption[?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Option[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -179,8 +179,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object MapSeqAct extends ProductReader[MapSeqAct[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapSeqAct[_] = {
+  object MapSeqAct extends ProductReader[MapSeqAct[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): MapSeqAct[?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Seq[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -201,8 +201,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object FlatMapExOption extends ProductReader[FlatMapExOption[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExOption[_, _] = {
+  object FlatMapExOption extends ProductReader[FlatMapExOption[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExOption[?, ?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Option[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -225,8 +225,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object FlatMapExSeq extends ProductReader[FlatMapExSeq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExSeq[_, _] = {
+  object FlatMapExSeq extends ProductReader[FlatMapExSeq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExSeq[?, ?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Seq[Any]]()
       val _it   = in.readProductT[It[Any]]()
@@ -249,8 +249,8 @@ object Ex /*extends ExPlatform*/ {
     }
   }
 
-  object FlatMapExSeqOption extends ProductReader[FlatMapExSeqOption[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExSeqOption[_, _] = {
+  object FlatMapExSeqOption extends ProductReader[FlatMapExSeqOption[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FlatMapExSeqOption[?, ?] = {
       require (arity == 3 && adj == 0)
       val _in   = in.readEx[Seq[Any]]()
       val _it   = in.readProductT[It[Any]]()

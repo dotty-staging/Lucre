@@ -259,9 +259,9 @@ object Obj {
   }
   trait CanMake[A] extends Source[A]
 
-  object Attr extends ProductReader[Attr[_]] {
-    object Update extends ProductReader[Update[_]] {
-      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[_] = {
+  object Attr extends ProductReader[Attr[?]] {
+    object Update extends ProductReader[Update[?]] {
+      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[?] = {
         require (arity == 3 && adj == 1)
         val _obj    = in.readEx[Obj]()
         val _key    = in.readString()
@@ -285,8 +285,8 @@ object Obj {
       override def adjuncts: scala.List[Adjunct] = bridge :: Nil
     }
 
-    object UpdateOption extends ProductReader[UpdateOption[_]] {
-      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UpdateOption[_] = {
+    object UpdateOption extends ProductReader[UpdateOption[?]] {
+      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UpdateOption[?] = {
         require (arity == 3 && adj == 1)
         val _obj    = in.readEx[Obj]()
         val _key    = in.readString()
@@ -310,8 +310,8 @@ object Obj {
       override def adjuncts: scala.List[Adjunct] = bridge :: Nil
     }
 
-    object Set extends ProductReader[Set[_]] {
-      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[_] = {
+    object Set extends ProductReader[Set[?]] {
+      override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[?] = {
         require (arity == 3 && adj == 1)
         val _obj    = in.readEx[Obj]()
         val _key    = in.readString()
@@ -333,7 +333,7 @@ object Obj {
       override def adjuncts: scala.List[Adjunct] = bridge :: Nil
     }
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Attr[_] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Attr[?] = {
       require (arity == 2 && adj == 1)
       val _obj  = in.readEx[Obj]()
       val _key  = in.readString()
@@ -403,7 +403,7 @@ object Obj {
   type Copy = Make
   // trait Copy extends Make
 
-  object As extends ProductReader[Ex[Option[_]]] {
+  object As extends ProductReader[Ex[Option[?]]] {
     def apply[A](obj: Ex[Obj])(implicit bridge: Bridge[A]): Ex[Option[A]] = Impl(obj)
 
     // XXX TODO --- we should use cell-views instead, because this way we won't notice
@@ -433,7 +433,7 @@ object Obj {
       }
     }
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Ex[Option[_]] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Ex[Option[?]] = {
       require (arity == 1 && adj == 1)
       val _obj = in.readEx[Obj]()
       val _bridge: Bridge[Any] = in.readAdjunct()

@@ -56,7 +56,7 @@ object UndoManager {
     def canRedo: Boolean = redoName.isDefined
   }
 
-  private val current = TxnLocal[UndoManager[_]]()
+  private val current = TxnLocal[UndoManager[?]]()
 
   final class CannotUndoException(message: String) extends RuntimeException(message)
   final class CannotRedoException(message: String) extends RuntimeException(message)

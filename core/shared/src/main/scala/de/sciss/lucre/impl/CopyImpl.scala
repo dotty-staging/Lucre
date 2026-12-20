@@ -71,7 +71,7 @@ final class CopyImpl[In <: Txn[In], Out <: Txn[Out]](implicit txIn: In, txOut: O
 //          case _ =>
 //        }
 
-        if (in.isInstanceOf[Obj[_]] && out.isInstanceOf[Obj[_]]) {
+        if (in.isInstanceOf[Obj[?]] && out.isInstanceOf[Obj[?]]) {
           val inObj   = in .asInstanceOf[Obj[In ]]
           val outObj  = out.asInstanceOf[Obj[Out]]
           deferred += (() => copyAttr(inObj, outObj))

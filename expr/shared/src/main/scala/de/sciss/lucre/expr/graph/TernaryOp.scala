@@ -21,7 +21,7 @@ import de.sciss.lucre.{Adjunct, Exec, IChangeEvent, IExpr, IPull, ITargets, Prod
 
 import scala.util.control.NonFatal
 
-object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
+object TernaryOp extends ProductReader[TernaryOp[?, ?, ?, ?]] {
   abstract class Op[A, B, C, D] extends Product {
     def apply(a: A, b: B, c: C): D
   }
@@ -38,8 +38,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
 
   // ---- (Num, Num, Num) -> Num ----
 
-  object Clip extends ProductReader[Clip[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Clip[_, _, _] = {
+  object Clip extends ProductReader[Clip[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Clip[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any] = in.readAdjunct()
@@ -56,8 +56,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Fold extends ProductReader[Fold[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Fold[_, _, _] = {
+  object Fold extends ProductReader[Fold[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Fold[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any] = in.readAdjunct()
@@ -74,8 +74,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Wrap extends ProductReader[Wrap[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Wrap[_, _, _] = {
+  object Wrap extends ProductReader[Wrap[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Wrap[?, ?, ?] = {
       require (arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any] = in.readAdjunct()
@@ -126,8 +126,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
 
   // ---- Seq ----
 
-  object SeqIndexOf extends ProductReader[SeqIndexOf[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOf[_, _] = {
+  object SeqIndexOf extends ProductReader[SeqIndexOf[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOf[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqIndexOf()
     }
@@ -138,8 +138,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqIndexOf"
   }
 
-  object SeqIndexOfSlice extends ProductReader[SeqIndexOfSlice[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOfSlice[_, _] = {
+  object SeqIndexOfSlice extends ProductReader[SeqIndexOfSlice[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOfSlice[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqIndexOfSlice()
     }
@@ -150,8 +150,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqIndexOfSlice"
   }
 
-  object SeqLastIndexOf extends ProductReader[SeqLastIndexOf[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOf[_, _] = {
+  object SeqLastIndexOf extends ProductReader[SeqLastIndexOf[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOf[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqLastIndexOf()
     }
@@ -162,8 +162,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqLastIndexOf"
   }
 
-  object SeqLastIndexOfSlice extends ProductReader[SeqLastIndexOfSlice[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOfSlice[_, _] = {
+  object SeqLastIndexOfSlice extends ProductReader[SeqLastIndexOfSlice[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOfSlice[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqLastIndexOfSlice()
     }
@@ -174,8 +174,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqLastIndexOfSlice"
   }
 
-  object SeqPadTo extends ProductReader[SeqPadTo[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPadTo[_, _] = {
+  object SeqPadTo extends ProductReader[SeqPadTo[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPadTo[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqPadTo()
     }
@@ -186,8 +186,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqPadTo"
   }
 
-  object SeqSlice extends ProductReader[SeqSlice[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSlice[_] = {
+  object SeqSlice extends ProductReader[SeqSlice[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSlice[?] = {
       require (arity == 0 && adj == 0)
       new SeqSlice()
     }
@@ -198,8 +198,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqSlice"
   }
 
-  object SeqSliding extends ProductReader[SeqSliding[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSliding[_] = {
+  object SeqSliding extends ProductReader[SeqSliding[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSliding[?] = {
       require (arity == 0 && adj == 0)
       new SeqSliding()
     }
@@ -211,8 +211,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqSliding"
   }
 
-  object SeqStartsWith extends ProductReader[SeqStartsWith[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqStartsWith[_, _] = {
+  object SeqStartsWith extends ProductReader[SeqStartsWith[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqStartsWith[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqStartsWith()
     }
@@ -223,8 +223,8 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     def name = "SeqStartsWith"
   }
 
-  object SeqUpdated extends ProductReader[SeqUpdated[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqUpdated[_, _] = {
+  object SeqUpdated extends ProductReader[SeqUpdated[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqUpdated[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqUpdated()
     }
@@ -279,7 +279,7 @@ object TernaryOp extends ProductReader[TernaryOp[_, _, _, _]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TernaryOp[_, _, _, _] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TernaryOp[?, ?, ?, ?] = {
     require (arity == 4 && adj == 0)
     val _op = in.readProductT[Op[Any, Any, Any, Any]]()
     val _a  = in.readEx[Any]()

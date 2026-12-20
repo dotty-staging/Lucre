@@ -24,7 +24,7 @@ import de.sciss.model.Change
 import scala.annotation.tailrec
 import scala.concurrent.stm.Ref
 
-object Attr extends ProductReader[Attr[_]] {
+object Attr extends ProductReader[Attr[?]] {
   object Like {
     implicit def arrowRight   [A]: Arrow.Right[A, Like[A]]          = new LikeArrowRight[A]
     implicit def arrowRightOpt[A]: Arrow.Right[Option[A], Like[A]]  = new LikeArrowRightOpt[A]
@@ -225,14 +225,14 @@ object Attr extends ProductReader[Attr[_]] {
     }
   }
 
-  object WithDefault extends ProductReader[WithDefault[_]] {
+  object WithDefault extends ProductReader[WithDefault[?]] {
     def apply[A](key: String, default: Ex[A])(implicit bridge: Obj.Bridge[A]): WithDefault[A] =
       Impl(key, default)
 
     def unapply[A](attr: WithDefault[A]): Option[(String, Ex[A])] =
       Some((attr.key, attr.default))
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): WithDefault[_] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): WithDefault[?] = {
       require (arity == 2 && adj == 1)
       val _key      = in.readString()
       val _default  = in.readEx[Any]()
@@ -346,8 +346,8 @@ object Attr extends ProductReader[Attr[_]] {
     }
   }
 
-  object Update extends ProductReader[Update[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[_] = {
+  object Update extends ProductReader[Update[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[?] = {
       require (arity == 2 && adj == 1)
       val _source = in.readEx[Any]()
       val _key    = in.readString()
@@ -371,8 +371,8 @@ object Attr extends ProductReader[Attr[_]] {
     override def adjuncts: scala.List[Adjunct] = bridge :: Nil
   }
 
-  object UpdateOption extends ProductReader[UpdateOption[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UpdateOption[_] = {
+  object UpdateOption extends ProductReader[UpdateOption[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UpdateOption[?] = {
       require (arity == 2 && adj == 1)
       val _source = in.readEx[Option[Any]]()
       val _key    = in.readString()
@@ -396,8 +396,8 @@ object Attr extends ProductReader[Attr[_]] {
     override def adjuncts: scala.List[Adjunct] = bridge :: Nil
   }
 
-  object Set extends ProductReader[Set[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[_] = {
+  object Set extends ProductReader[Set[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[?] = {
       require (arity == 2 && adj == 1)
       val _source = in.readEx[Any]()
       val _key    = in.readString()
@@ -420,7 +420,7 @@ object Attr extends ProductReader[Attr[_]] {
     override def adjuncts: scala.List[Adjunct] = bridge :: Nil
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Attr[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Attr[?] = {
     require (arity == 1 && adj == 1)
     val _key    = in.readString()
     val _bridge: Obj.Bridge[Any] = in.readAdjunct()

@@ -9,9 +9,9 @@ trait ExTuplesCompile {
   object Attr {
     import scala.language.implicitConversions
 
-    implicit def fromExTuple[A](tup: A)(implicit view: A => Ex[(String, _)]): Attr = ???
+    implicit def fromExTuple[A](tup: A)(implicit view: A => Ex[(String, ?)]): Attr = ???
 
-    implicit def fromExAtom[A, B](tup: (A, B))(implicit key: A => Ex[String], value: B => Ex[_]): Attr = ???
+    implicit def fromExAtom[A, B](tup: (A, B))(implicit key: A => Ex[String], value: B => Ex[?]): Attr = ???
 
     implicit def fromActAtom[A](tup: (A, Act))(implicit key: A => Ex[String]): Attr = ???
 
@@ -19,9 +19,9 @@ trait ExTuplesCompile {
   }
   trait Attr
 
-  def runWith1(m: (Ex[String], Ex[_])*): Unit
+  def runWith1(m: (Ex[String], Ex[?])*): Unit
 
-  def runWith2(m: Ex[(String, _)]*): Unit
+  def runWith2(m: Ex[(String, ?)]*): Unit
 
   // 27-Oct-2021 : SoundProcesses issue #111
   def runWith3(m: Attr*): Unit

@@ -54,7 +54,7 @@ trait ContextMixin[T <: Txn[T]] extends Context[T] {
     var sourceMap: SourceMap = Map.empty
   }
 
-  def nested[A](it: It.Expanded[T, _])(body: => A)(implicit tx: T): (A, Disposable[T]) = {
+  def nested[A](it: It.Expanded[T, ?])(body: => A)(implicit tx: T): (A, Disposable[T]) = {
     val tOld    = terminals()
     val n       = new Nested(/*it.ref,*/ level = tOld.size)
     // place it here additionally; it will already be in the source map of the current nesting level,

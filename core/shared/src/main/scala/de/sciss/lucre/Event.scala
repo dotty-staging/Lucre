@@ -261,7 +261,7 @@ trait Event[T <: Txn[T], +A] extends EventLike[T, A] with Writable {
   }
 
   override def equals(that: Any): Boolean = that match {
-    case thatEvent: Event[_, _] => slot === thatEvent.slot && node === thatEvent.asInstanceOf[Event[T, _]].node
+    case thatEvent: Event[_, _] => slot === thatEvent.slot && node === thatEvent.asInstanceOf[Event[T, ?]].node
     case _ => super.equals(that)
   }
 

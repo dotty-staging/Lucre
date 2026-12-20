@@ -19,7 +19,7 @@ import de.sciss.lucre.expr.graph.impl.MappedIExpr
 import de.sciss.lucre.{IExpr, IPull, ITargets, Txn}
 import de.sciss.model.Change
 
-object OptionGet extends ProductReader[OptionGet[_]] {
+object OptionGet extends ProductReader[OptionGet[?]] {
   private final class Expanded[T <: Txn[T], A](in: IExpr[T, Option[A]], tx0: T)(implicit targets: ITargets[T])
     extends MappedIExpr[T, Option[A], A](in, tx0) {
 
@@ -38,7 +38,7 @@ object OptionGet extends ProductReader[OptionGet[_]] {
       }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionGet[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionGet[?] = {
     require (arity == 1 && adj == 0)
     val _in = in.readEx[Option[Any]]()
     new OptionGet(_in)

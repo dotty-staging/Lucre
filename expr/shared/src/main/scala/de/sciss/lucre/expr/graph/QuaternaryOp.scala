@@ -18,7 +18,7 @@ import de.sciss.lucre.expr.ExElem.{ProductReader, RefMapIn}
 import de.sciss.lucre.impl.IChangeEventImpl
 import de.sciss.lucre.{Adjunct, Exec, IChangeEvent, IExpr, IPull, ITargets, Txn}
 
-object QuaternaryOp extends ProductReader[QuaternaryOp[_, _, _, _, _]] {
+object QuaternaryOp extends ProductReader[QuaternaryOp[?, ?, ?, ?, ?]] {
   abstract class Op[A, B, C, D, E] extends Product {
     def apply(a: A, b: B, c: C, d: D): E
   }
@@ -35,8 +35,8 @@ object QuaternaryOp extends ProductReader[QuaternaryOp[_, _, _, _, _]] {
 
   // ---- Seq ----
 
-  object SeqMkString extends ProductReader[SeqMkString[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqMkString[_] = {
+  object SeqMkString extends ProductReader[SeqMkString[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqMkString[?] = {
       require (arity == 0 && adj == 0)
       new SeqMkString()
     }
@@ -48,8 +48,8 @@ object QuaternaryOp extends ProductReader[QuaternaryOp[_, _, _, _, _]] {
     def name = "SeqMkString"
   }
 
-  object SeqPatch extends ProductReader[SeqPatch[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPatch[_, _] = {
+  object SeqPatch extends ProductReader[SeqPatch[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPatch[?, ?] = {
       require (arity == 0 && adj == 0)
       new SeqPatch()
     }
@@ -107,7 +107,7 @@ object QuaternaryOp extends ProductReader[QuaternaryOp[_, _, _, _, _]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): QuaternaryOp[_, _, _, _, _] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): QuaternaryOp[?, ?, ?, ?, ?] = {
     require (arity == 5 && adj == 0)
     val _op = in.readProductT[Op[Any, Any, Any, Any, Any]]()
     val _a  = in.readEx[Any]()

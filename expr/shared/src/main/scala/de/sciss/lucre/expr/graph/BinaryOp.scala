@@ -22,7 +22,7 @@ import de.sciss.lucre.impl.IChangeEventImpl
 import de.sciss.lucre.{Adjunct, Exec, IChangeEvent, IExpr, IPull, ITargets, ProductWithAdjuncts, Txn}
 import de.sciss.span.SpanLike
 
-object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
+object BinaryOp extends ProductReader[BinaryOp[?, ?, ? , ?]] {
   abstract class Op[A, B, C] extends Product {
     def apply(a: A, b: B): C
   }
@@ -39,8 +39,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
 
   // ---- (Num, Num) -> Num ----
 
-  object Plus extends ProductReader[Plus[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Plus[_, _, _] = {
+  object Plus extends ProductReader[Plus[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Plus[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -57,8 +57,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Minus extends ProductReader[Minus[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Minus[_, _, _] = {
+  object Minus extends ProductReader[Minus[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Minus[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -75,8 +75,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Times extends ProductReader[Times[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Times[_, _, _] = {
+  object Times extends ProductReader[Times[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Times[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -94,8 +94,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Division */
-  object Div extends ProductReader[Div[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Div[_, _, _] = {
+  object Div extends ProductReader[Div[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Div[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : NumDiv[Any]           = in.readAdjunct()
@@ -112,8 +112,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object ModJ extends ProductReader[ModJ[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ModJ[_, _, _] = {
+  object ModJ extends ProductReader[ModJ[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ModJ[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -130,8 +130,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Mod extends ProductReader[Mod[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Mod[_, _, _] = {
+  object Mod extends ProductReader[Mod[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Mod[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -151,8 +151,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   // ---- (Ord, Ord) -> Boolean ----
 
   /** Equal */
-  object Eq extends ProductReader[Eq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Eq[_, _] = {
+  object Eq extends ProductReader[Eq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Eq[?, ?] = {
       require(arity == 0 && adj == 1)
       val _eq: Adjunct.Eq[Any] { type Boolean = Any } = in.readAdjunct()
       new Eq[Any, Any]()(_eq)
@@ -169,8 +169,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Not equal */
-  object Neq extends ProductReader[Neq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Neq[_, _] = {
+  object Neq extends ProductReader[Neq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Neq[?, ?] = {
       require(arity == 0 && adj == 1)
       val _eq: Adjunct.Eq[Any] { type Boolean = Any } = in.readAdjunct()
       new Neq[Any, Any]()(_eq)
@@ -187,8 +187,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Less than */
-  object Lt extends ProductReader[Lt[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Lt[_, _] = {
+  object Lt extends ProductReader[Lt[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Lt[?, ?] = {
       require(arity == 0 && adj == 1)
       val _ord: Ord[Any] { type Boolean = Any } = in.readAdjunct()
       new Lt[Any, Any]()(_ord)
@@ -205,8 +205,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Greater than */
-  object Gt extends ProductReader[Gt[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Gt[_, _] = {
+  object Gt extends ProductReader[Gt[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Gt[?, ?] = {
       require(arity == 0 && adj == 1)
       val _ord: Ord[Any] { type Boolean = Any } = in.readAdjunct()
       new Gt[Any, Any]()(_ord)
@@ -223,8 +223,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Less than or equal */
-  object Leq extends ProductReader[Leq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Leq[_, _] = {
+  object Leq extends ProductReader[Leq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Leq[?, ?] = {
       require(arity == 0 && adj == 1)
       val _ord: Ord[Any] { type Boolean = Any } = in.readAdjunct()
       new Leq[Any, Any]()(_ord)
@@ -241,8 +241,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   }
 
   /** Greater than or equal */
-  object Geq extends ProductReader[Geq[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Geq[_, _] = {
+  object Geq extends ProductReader[Geq[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Geq[?, ?] = {
       require(arity == 0 && adj == 1)
       val _ord: Ord[Any] { type Boolean = Any } = in.readAdjunct()
       new Geq[Any, Any]()(_ord)
@@ -260,8 +260,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
 
   // ---- (Num, Num) -> Num ----
 
-  object Min extends ProductReader[Min[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Min[_, _, _] = {
+  object Min extends ProductReader[Min[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Min[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -278,8 +278,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Max extends ProductReader[Max[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Max[_, _, _] = {
+  object Max extends ProductReader[Max[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Max[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -296,8 +296,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object And extends ProductReader[And[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): And[_] = {
+  object And extends ProductReader[And[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): And[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumLogic[Any] = in.readAdjunct()
       new And()(_num)
@@ -313,8 +313,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object Or extends ProductReader[Or[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Or[_] = {
+  object Or extends ProductReader[Or[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Or[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumLogic[Any] = in.readAdjunct()
       new Or()(_num)
@@ -330,8 +330,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object Xor extends ProductReader[Xor[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Xor[_] = {
+  object Xor extends ProductReader[Xor[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Xor[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumLogic[Any] = in.readAdjunct()
       new Xor()(_num)
@@ -349,8 +349,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
 
   // NOTE: keep this class for backward serialization compatibility!
   // But in general `Div` kicks in now.
-  object IDiv extends ProductReader[IDiv[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IDiv[_] = {
+  object IDiv extends ProductReader[IDiv[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IDiv[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new IDiv()(_num)
@@ -366,8 +366,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object Lcm extends ProductReader[Lcm[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Lcm[_] = {
+  object Lcm extends ProductReader[Lcm[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Lcm[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new Lcm()(_num)
@@ -383,8 +383,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object Gcd extends ProductReader[Gcd[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Gcd[_] = {
+  object Gcd extends ProductReader[Gcd[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Gcd[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new Gcd()(_num)
@@ -400,8 +400,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object RoundTo extends ProductReader[RoundTo[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RoundTo[_, _, _] = {
+  object RoundTo extends ProductReader[RoundTo[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RoundTo[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -418,8 +418,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object RoundUpTo extends ProductReader[RoundUpTo[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RoundUpTo[_, _, _] = {
+  object RoundUpTo extends ProductReader[RoundUpTo[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RoundUpTo[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -436,8 +436,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Trunc extends ProductReader[Trunc[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Trunc[_, _, _] = {
+  object Trunc extends ProductReader[Trunc[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Trunc[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -454,8 +454,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Atan2 extends ProductReader[Atan2[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Atan2[_, _, _] = {
+  object Atan2 extends ProductReader[Atan2[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Atan2[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : NumDouble[Any]        = in.readAdjunct()
@@ -472,8 +472,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Hypot extends ProductReader[Hypot[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Hypot[_, _, _] = {
+  object Hypot extends ProductReader[Hypot[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Hypot[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : NumDouble[Any]        = in.readAdjunct()
@@ -490,8 +490,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Hypotx extends ProductReader[Hypotx[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Hypotx[_, _, _] = {
+  object Hypotx extends ProductReader[Hypotx[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Hypotx[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : NumDouble[Any]        = in.readAdjunct()
@@ -508,8 +508,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Pow extends ProductReader[Pow[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Pow[_, _, _] = {
+  object Pow extends ProductReader[Pow[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Pow[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : NumDouble[Any]        = in.readAdjunct()
@@ -526,8 +526,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object LeftShift extends ProductReader[LeftShift[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LeftShift[_] = {
+  object LeftShift extends ProductReader[LeftShift[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): LeftShift[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new LeftShift()(_num)
@@ -543,8 +543,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object RightShift extends ProductReader[RightShift[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RightShift[_] = {
+  object RightShift extends ProductReader[RightShift[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): RightShift[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new RightShift()(_num)
@@ -560,8 +560,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = num :: Nil
   }
 
-  object UnsignedRightShift extends ProductReader[UnsignedRightShift[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UnsignedRightShift[_] = {
+  object UnsignedRightShift extends ProductReader[UnsignedRightShift[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): UnsignedRightShift[?] = {
       require(arity == 0 && adj == 1)
       val _num: NumInt[Any] = in.readAdjunct()
       new UnsignedRightShift()(_num)
@@ -582,8 +582,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   //  Ring3
   //  Ring4
 
-  object Difsqr extends ProductReader[Difsqr[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Difsqr[_, _, _] = {
+  object Difsqr extends ProductReader[Difsqr[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Difsqr[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -600,8 +600,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Sumsqr extends ProductReader[Sumsqr[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sumsqr[_, _, _] = {
+  object Sumsqr extends ProductReader[Sumsqr[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sumsqr[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -618,8 +618,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Sqrsum extends ProductReader[Sqrsum[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sqrsum[_, _, _] = {
+  object Sqrsum extends ProductReader[Sqrsum[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sqrsum[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -636,8 +636,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Sqrdif extends ProductReader[Sqrdif[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sqrdif[_, _, _] = {
+  object Sqrdif extends ProductReader[Sqrdif[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Sqrdif[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -654,8 +654,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Absdif extends ProductReader[Absdif[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Absdif[_, _, _] = {
+  object Absdif extends ProductReader[Absdif[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Absdif[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -676,8 +676,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
   //  Amclip
   //  Scaleneg
 
-  object Clip2 extends ProductReader[Clip2[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Clip2[_, _, _] = {
+  object Clip2 extends ProductReader[Clip2[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Clip2[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -694,8 +694,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Excess extends ProductReader[Excess[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Excess[_, _, _] = {
+  object Excess extends ProductReader[Excess[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Excess[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -712,8 +712,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Fold2 extends ProductReader[Fold2[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Fold2[_, _, _] = {
+  object Fold2 extends ProductReader[Fold2[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Fold2[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -730,8 +730,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = widen :: num :: Nil
   }
 
-  object Wrap2 extends ProductReader[Wrap2[_, _, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Wrap2[_, _, _] = {
+  object Wrap2 extends ProductReader[Wrap2[?, ?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Wrap2[?, ?, ?] = {
       require(arity == 0 && adj == 2)
       val _widen: Widen2[Any, Any, Any] = in.readAdjunct()
       val _num  : Num[Any]              = in.readAdjunct()
@@ -778,8 +778,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
 
   // ---- Option ----
 
-  object OptionContains extends ProductReader[OptionContains[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionContains[_] = {
+  object OptionContains extends ProductReader[OptionContains[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionContains[?] = {
       require(arity == 0 && adj == 0)
       new OptionContains()
     }
@@ -790,8 +790,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "OptionContains"
   }
 
-  object OptionGetOrElse extends ProductReader[OptionGetOrElse[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionGetOrElse[_] = {
+  object OptionGetOrElse extends ProductReader[OptionGetOrElse[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionGetOrElse[?] = {
       require(arity == 0 && adj == 0)
       new OptionGetOrElse()
     }
@@ -802,8 +802,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "OptionGetOrElse"
   }
 
-  object OptionOrElse extends ProductReader[OptionOrElse[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionOrElse[_] = {
+  object OptionOrElse extends ProductReader[OptionOrElse[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): OptionOrElse[?] = {
       require(arity == 0 && adj == 0)
       new OptionOrElse()
     }
@@ -816,8 +816,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
 
   // ---- Seq ----
 
-  object SeqAppended extends ProductReader[SeqAppended[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqAppended[_, _] = {
+  object SeqAppended extends ProductReader[SeqAppended[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqAppended[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqAppended()
     }
@@ -828,8 +828,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqAppended"
   }
 
-  object SeqApply extends ProductReader[SeqApply[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqApply[_] = {
+  object SeqApply extends ProductReader[SeqApply[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqApply[?] = {
       require(arity == 0 && adj == 1)
       val _d: HasDefault[Any] = in.readAdjunct()
       new SeqApply[Any]()(_d)
@@ -849,8 +849,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     override def adjuncts: Adjuncts = d :: Nil
   }
 
-  object SeqApplyOption extends ProductReader[SeqApplyOption[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqApplyOption[_] = {
+  object SeqApplyOption extends ProductReader[SeqApplyOption[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqApplyOption[?] = {
       require(arity == 0 && adj == 0)
       new SeqApplyOption()
     }
@@ -863,8 +863,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqApplyOption"
   }
 
-  object SeqConcat extends ProductReader[SeqConcat[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqConcat[_] = {
+  object SeqConcat extends ProductReader[SeqConcat[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqConcat[?] = {
       require(arity == 0 && adj == 0)
       new SeqConcat()
     }
@@ -875,8 +875,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqConcat"
   }
 
-  object SeqContains extends ProductReader[SeqContains[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqContains[_, _] = {
+  object SeqContains extends ProductReader[SeqContains[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqContains[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqContains()
     }
@@ -887,8 +887,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqContains"
   }
 
-  object SeqDiff extends ProductReader[SeqDiff[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDiff[_, _] = {
+  object SeqDiff extends ProductReader[SeqDiff[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDiff[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqDiff()
     }
@@ -899,8 +899,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqDiff"
   }
 
-  object SeqDrop extends ProductReader[SeqDrop[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDrop[_] = {
+  object SeqDrop extends ProductReader[SeqDrop[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDrop[?] = {
       require(arity == 0 && adj == 0)
       new SeqDrop[Any]()
     }
@@ -911,8 +911,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqDrop"
   }
 
-  object SeqDropRight extends ProductReader[SeqDropRight[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDropRight[_] = {
+  object SeqDropRight extends ProductReader[SeqDropRight[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqDropRight[?] = {
       require(arity == 0 && adj == 0)
       new SeqDropRight[Any]()
     }
@@ -923,8 +923,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqDropRight"
   }
 
-  object SeqEndsWith extends ProductReader[SeqEndsWith[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqEndsWith[_, _] = {
+  object SeqEndsWith extends ProductReader[SeqEndsWith[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqEndsWith[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqEndsWith()
     }
@@ -935,8 +935,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqEndsWith"
   }
 
-  object SeqGrouped extends ProductReader[SeqGrouped[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqGrouped[_] = {
+  object SeqGrouped extends ProductReader[SeqGrouped[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqGrouped[?] = {
       require(arity == 0 && adj == 0)
       new SeqGrouped[Any]()
     }
@@ -947,8 +947,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqGrouped"
   }
 
-  object SeqIndexOf extends ProductReader[SeqIndexOf[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOf[_, _] = {
+  object SeqIndexOf extends ProductReader[SeqIndexOf[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOf[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqIndexOf()
     }
@@ -959,8 +959,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqIndexOf"
   }
 
-  object SeqIndexOfSlice extends ProductReader[SeqIndexOfSlice[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOfSlice[_, _] = {
+  object SeqIndexOfSlice extends ProductReader[SeqIndexOfSlice[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIndexOfSlice[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqIndexOfSlice()
     }
@@ -971,8 +971,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqIndexOfSlice"
   }
 
-  object SeqIntersect extends ProductReader[SeqIntersect[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIntersect[_, _] = {
+  object SeqIntersect extends ProductReader[SeqIntersect[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIntersect[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqIntersect()
     }
@@ -983,8 +983,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqIntersect"
   }
 
-  object SeqIsDefinedAt extends ProductReader[SeqIsDefinedAt[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIsDefinedAt[_] = {
+  object SeqIsDefinedAt extends ProductReader[SeqIsDefinedAt[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqIsDefinedAt[?] = {
       require(arity == 0 && adj == 0)
       new SeqIsDefinedAt[Any]()
     }
@@ -995,8 +995,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqIsDefinedAt"
   }
 
-  object SeqLastIndexOf extends ProductReader[SeqLastIndexOf[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOf[_, _] = {
+  object SeqLastIndexOf extends ProductReader[SeqLastIndexOf[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOf[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqLastIndexOf()
     }
@@ -1007,8 +1007,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqLastIndexOf"
   }
 
-  object SeqLastIndexOfSlice extends ProductReader[SeqLastIndexOfSlice[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOfSlice[_, _] = {
+  object SeqLastIndexOfSlice extends ProductReader[SeqLastIndexOfSlice[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqLastIndexOfSlice[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqLastIndexOfSlice()
     }
@@ -1019,8 +1019,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqLastIndexOfSlice"
   }
 
-  object SeqPrepended extends ProductReader[SeqPrepended[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPrepended[_, _] = {
+  object SeqPrepended extends ProductReader[SeqPrepended[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqPrepended[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqPrepended()
     }
@@ -1031,8 +1031,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqPrepended"
   }
 
-  object SeqSameElements extends ProductReader[SeqSameElements[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSameElements[_, _] = {
+  object SeqSameElements extends ProductReader[SeqSameElements[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSameElements[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqSameElements()
     }
@@ -1043,8 +1043,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqSameElements"
   }
 
-  object SeqSplitAt extends ProductReader[SeqSplitAt[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSplitAt[_] = {
+  object SeqSplitAt extends ProductReader[SeqSplitAt[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqSplitAt[?] = {
       require(arity == 0 && adj == 0)
       new SeqSplitAt[Any]()
     }
@@ -1055,8 +1055,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqSplitAt"
   }
 
-  object SeqTake extends ProductReader[SeqTake[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqTake[_] = {
+  object SeqTake extends ProductReader[SeqTake[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqTake[?] = {
       require(arity == 0 && adj == 0)
       new SeqTake[Any]()
     }
@@ -1067,8 +1067,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqTake"
   }
 
-  object SeqTakeRight extends ProductReader[SeqTakeRight[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqTakeRight[_] = {
+  object SeqTakeRight extends ProductReader[SeqTakeRight[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqTakeRight[?] = {
       require(arity == 0 && adj == 0)
       new SeqTakeRight[Any]()
     }
@@ -1079,8 +1079,8 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     def name = "SeqTakeRight"
   }
 
-  object SeqZip extends ProductReader[SeqZip[_, _]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqZip[_, _] = {
+  object SeqZip extends ProductReader[SeqZip[?, ?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SeqZip[?, ?] = {
       require(arity == 0 && adj == 0)
       new SeqZip()
     }
@@ -1350,9 +1350,9 @@ object BinaryOp extends ProductReader[BinaryOp[_, _, _ , _]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): BinaryOp[_, _, _ , _] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): BinaryOp[?, ?, ? , ?] = {
     require (arity == 3 && adj == 0)
-    val _op = in.readProductT[Op[Any, Any, _]]()
+    val _op = in.readProductT[Op[Any, Any, ?]]()
     val _a  = in.readEx[Any]()
     val _b  = in.readEx[Any]()
     new BinaryOp(_op, _a, _b)

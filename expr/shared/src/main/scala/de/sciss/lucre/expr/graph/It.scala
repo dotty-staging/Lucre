@@ -22,7 +22,7 @@ import de.sciss.model.Change
 
 import scala.concurrent.stm.Ref
 
-object It extends ProductReader[It[_]] {
+object It extends ProductReader[It[?]] {
   trait Expanded[T <: Txn[T], A] extends IExpr[T, A] {
     def setValue(value: A /*, dispatch: Boolean*/)(implicit tx: T): Unit
 
@@ -56,7 +56,7 @@ object It extends ProductReader[It[_]] {
     def changed: IChangeEvent[T, A] = this
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): It[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): It[?] = {
     require (arity == 1 && adj == 0)
     val _token = in.readInt()
     new It(_token)

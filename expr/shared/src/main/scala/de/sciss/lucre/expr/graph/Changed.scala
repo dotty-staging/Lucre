@@ -19,7 +19,7 @@ import de.sciss.lucre.impl.IEventImpl
 import de.sciss.lucre.{Exec, IEvent, IExpr, IPull, ITargets, Txn}
 import de.sciss.model.Change
 
-object Changed extends ProductReader[Changed[_]] {
+object Changed extends ProductReader[Changed[?]] {
   private final class Expanded[T <: Exec[T], A](in: IExpr[T, A], tx0: T)
                                                (implicit protected val targets: ITargets[T])
     extends ITrigger[T] with IEventImpl[T, Unit] {
@@ -41,7 +41,7 @@ object Changed extends ProductReader[Changed[_]] {
       in.changed -/-> changed
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Changed[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Changed[?] = {
     require (arity == 1 && adj == 0)
     val _in = in.readEx()
     new Changed(_in)

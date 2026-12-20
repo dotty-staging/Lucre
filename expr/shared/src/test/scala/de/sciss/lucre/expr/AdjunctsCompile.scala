@@ -33,9 +33,9 @@ trait AdjunctsCompile {
     use(intSeqVar2)
     use(doubleSeqVar2)
 
-    val cd1: CaseDef[_]  = Quote(123)
-    val cd2: CaseDef[_]  = intVar1
-    val cd3: CaseDef[_]  = intSeqVar1
+    val cd1: CaseDef[?]  = Quote(123)
+    val cd2: CaseDef[?]  = intVar1
+    val cd3: CaseDef[?]  = intSeqVar1
 
     use(cd1)
     use(cd2)

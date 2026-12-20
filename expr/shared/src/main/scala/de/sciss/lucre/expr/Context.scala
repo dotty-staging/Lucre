@@ -88,7 +88,7 @@ trait Context[T <: Txn[T]] extends Disposable[T] {
   /** Creates a temporary nested context into which all `visit` calls are
    * redirected, thus a compound `Disposable` can be returned.
    */
-  def nested[A](it: It.Expanded[T, _])(body: => A)(implicit tx: T): (A, Disposable[T])
+  def nested[A](it: It.Expanded[T, ?])(body: => A)(implicit tx: T): (A, Disposable[T])
 
   def getProperty[A](control: Control, key: String)(implicit tx: T): Option[A]
 

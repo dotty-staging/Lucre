@@ -54,8 +54,8 @@ sealed trait Then[+A] extends Product {
   * @see  [[Else]]
   * @see  [[ElseIf]]
   */
-object IfThen extends ProductReader[IfThen[_]] {
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IfThen[_] = {
+object IfThen extends ProductReader[IfThen[?]] {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IfThen[?] = {
     require (arity == 2 && adj == 0)
     val _cond   = in.readEx[Boolean]()
     val _result = in.readEx[Any]()
@@ -69,8 +69,8 @@ final case class ElseIf[+A](pred: Then[A], cond: Ex[Boolean]) {
     ElseIfThen[B](pred, cond, branch)
 }
 
-object ElseIfThen extends ProductReader[ElseIfThen[_]] {
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ElseIfThen[_] = {
+object ElseIfThen extends ProductReader[ElseIfThen[?]] {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ElseIfThen[?] = {
     require (arity == 3 && adj == 0)
     val _pred   = in.readProductT[Then[Any]]()
     val _cond   = in.readEx[Boolean]()
@@ -81,7 +81,7 @@ object ElseIfThen extends ProductReader[ElseIfThen[_]] {
 final case class ElseIfThen[+A](pred: Then[A], cond: Ex[Boolean], result: Ex[A])
   extends Then[A]
 
-object Else extends ProductReader[Else[_]] {
+object Else extends ProductReader[Else[?]] {
   private type Case[T <: Txn[T], A] = (IExpr[T, Boolean], IExpr[T, A])
 
   private def gather[T <: Txn[T], A](e: Then[A])(implicit ctx: Context[T], tx: T): List[Case[T, A]] = {
@@ -212,7 +212,7 @@ object Else extends ProductReader[Else[_]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Else[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Else[?] = {
     require (arity == 2 && adj == 0)
     val _pred     = in.readProductT[Then[Any]]()
     val _default  = in.readEx[Any]()

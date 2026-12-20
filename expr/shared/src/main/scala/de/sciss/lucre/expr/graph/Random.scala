@@ -34,7 +34,7 @@ object Random extends ProductReader[Random] {
 
   // ---- Coin ----
 
-  object Coin extends ProductReader[Coin[_, _]] {
+  object Coin extends ProductReader[Coin[?, ?]] {
     private final class Expanded[T <: Txn[T], A, B](prob: IExpr[T, A] /*, tx0: T*/)
                                                    (implicit protected val targets: ITargets[T],
                                                     num: NumDouble[A] { type Boolean = B },
@@ -59,7 +59,7 @@ object Random extends ProductReader[Random] {
       //    }
     }
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Coin[_, _] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Coin[?, ?] = {
       require (arity == 2 && adj == 2)
       val _prob = in.readEx[Any]()
       val _gen  = in.readProductT[Random]()
@@ -107,7 +107,7 @@ object Random extends ProductReader[Random] {
 
   // ---- Until ----
 
-  object Until extends ProductReader[Until[_]] {
+  object Until extends ProductReader[Until[?]] {
     private final class Expanded[T <: Txn[T], A](hi: IExpr[T, A] /*, tx0: T*/)
                                                 (implicit protected val targets: ITargets[T], num: Num[A], gen: LRandom[T])
       extends AbstractRand[T, A](num.zero) {
@@ -130,7 +130,7 @@ object Random extends ProductReader[Random] {
       //    }
     }
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Until[_] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Until[?] = {
       require (arity == 2 && adj == 1)
       val _hi   = in.readEx[Any]()
       val _gen  = in.readProductT[Random]()
@@ -176,7 +176,7 @@ object Random extends ProductReader[Random] {
   // ---- Range ----
 
 
-  object Range extends ProductReader[Range[_]] {
+  object Range extends ProductReader[Range[?]] {
     private final class Expanded[T <: Txn[T], A](lo: IExpr[T, A], hi: IExpr[T, A] , tx0: T)
                                                 (implicit protected val targets: ITargets[T], num: Num[A], gen: LRandom[T])
       extends AbstractRand[T, A](num.clip(num.zero, lo.value(tx0), hi.value(tx0)) /* num.zero*/) {
@@ -203,7 +203,7 @@ object Random extends ProductReader[Random] {
       //    }
     }
 
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Range[_] = {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Range[?] = {
       require (arity == 3 && adj == 1)
       val _lo   = in.readEx[Any]()
       val _hi   = in.readEx[Any]()

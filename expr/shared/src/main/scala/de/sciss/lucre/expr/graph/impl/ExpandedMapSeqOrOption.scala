@@ -127,7 +127,7 @@ abstract class ExpandedMapSeqLike[T <: Txn[T], A, P, B](in: IExpr[T, Seq[A]], it
 
   // ---- abstract: out ----
 
-  protected def append(b: mutable.Builder[B, _], cc: P): Unit
+  protected def append(b: mutable.Builder[B, ?], cc: P): Unit
 
   // ---- impl ----
 
@@ -162,7 +162,7 @@ final class ExpandedMapSeq[T <: Txn[T], A, B](in: IExpr[T, Seq[A]], it: It.Expan
 
   override def toString: String = s"$in.map($fun)"
 
-  protected def append(b: mutable.Builder[B, _], cc: B): Unit = b += cc
+  protected def append(b: mutable.Builder[B, ?], cc: B): Unit = b += cc
 }
 
 final class ExpandedFlatMapSeq[T <: Txn[T], A, B](in: IExpr[T, Seq[A]], it: It.Expanded[T, A],
@@ -172,7 +172,7 @@ final class ExpandedFlatMapSeq[T <: Txn[T], A, B](in: IExpr[T, Seq[A]], it: It.E
 
   override def toString: String = s"$in.flatMap($fun)"
 
-  protected def append(b: mutable.Builder[B, _], cc: Seq[B]): Unit =
+  protected def append(b: mutable.Builder[B, ?], cc: Seq[B]): Unit =
     b ++= cc
 }
 
@@ -183,7 +183,7 @@ final class ExpandedFlatMapSeqOption[T <: Txn[T], A, B](in: IExpr[T, Seq[A]], it
 
   override def toString: String = s"$in.flatMap($fun)"
 
-  protected def append(b: mutable.Builder[B, _], cc: Option[B]): Unit = cc match {
+  protected def append(b: mutable.Builder[B, ?], cc: Option[B]): Unit = cc match {
     case Some(c)  => b += c
     case None     =>
   }

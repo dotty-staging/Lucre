@@ -109,8 +109,8 @@ class AncestorRetroSuite extends AnyFeatureSpec with GivenWhenThen {
     }
 
     override def equals(that: Any): Boolean =
-      that.isInstanceOf[FullVertexPre[_]] && {
-        val thatPre = that.asInstanceOf[FullVertexPre[_]]
+      that.isInstanceOf[FullVertexPre[?]] && {
+        val thatPre = that.asInstanceOf[FullVertexPre[?]]
         (id == thatPre.id) && (source == thatPre.source)
       }
   }
@@ -320,7 +320,7 @@ class AncestorRetroSuite extends AnyFeatureSpec with GivenWhenThen {
     }
 
     override def equals(that: Any): Boolean =
-      that.isInstanceOf[FullVertex[_]] && (that.asInstanceOf[FullVertex[_]].version == version)
+      that.isInstanceOf[FullVertex[?]] && (that.asInstanceOf[FullVertex[?]].version == version)
 
     //      final def x : Int = system.step { implicit tx => pre.tag }
     //      final def y : Int = system.step { implicit tx => post.tag }
@@ -432,7 +432,7 @@ class AncestorRetroSuite extends AnyFeatureSpec with GivenWhenThen {
     def debugString(implicit tx: T): String = toString
 
     override def equals(that: Any): Boolean =
-      that.isInstanceOf[MarkVertex[_]] && (that.asInstanceOf[MarkVertex[_]].version == version)
+      that.isInstanceOf[MarkVertex[?]] && (that.asInstanceOf[MarkVertex[?]].version == version)
   }
 
   sealed trait MarkRootVertex[T <: Txn[T]] extends MarkVertex[T] {
