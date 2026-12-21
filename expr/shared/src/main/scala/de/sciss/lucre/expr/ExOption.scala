@@ -29,8 +29,8 @@ object ExOption {
       inValue.flatMap(_.peer[T].flatMap(bridge.tryParseObj(_)))
   }
 
-  object Select extends ProductReader[Select[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Select[_] = {
+  object Select extends ProductReader[Select[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Select[?] = {
       require (arity == 1 && adj == 1)
       val _in = in.readEx[Option[Obj]]()
       val _bridge: Obj.Bridge[Any] = in.readAdjunct()

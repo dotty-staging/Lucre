@@ -21,14 +21,14 @@ import scala.collection.immutable.{Map => IMap}
 object ReactionMapImpl {
   def apply[T <: Txn[T]]()(implicit tx: T): ReactionMap[T] = new Impl[T](tx.newIdentMap)
 
-  private final class Impl[T <: Txn[T]](protected val eventMap: IdentMap[T, IMap[Int, List[Observer[T, _]]]])
+  private final class Impl[T <: Txn[T]](protected val eventMap: IdentMap[T, IMap[Int, List[Observer[T, ?]]]])
     extends Mixin[T] {
 
     override def toString = s"ReactionMap@${hashCode.toHexString}"
   }
 
   trait Mixin[T <: Txn[T]] extends ReactionMap[T] {
-    protected def eventMap: IdentMap[T, IMap[Int, List[Observer[T, _]]]]
+    protected def eventMap: IdentMap[T, IMap[Int, List[Observer[T, ?]]]]
 
     // self-reference useful when Mixin is added to an event.Sys
     def reactionMap: ReactionMap[T] = this

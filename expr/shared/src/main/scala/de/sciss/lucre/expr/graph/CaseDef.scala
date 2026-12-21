@@ -41,7 +41,7 @@ sealed trait CaseDef[A] extends Ex[A] with ProductWithAdjuncts {
   def adjuncts: List[Adjunct] = fromAny :: Nil
 }
 
-object Quote extends ProductReader[Quote[_]] {
+object Quote extends ProductReader[Quote[?]] {
   private final class ExpandedImpl[T <: Txn[T], A](in: IExpr[T, A])(implicit val fromAny: FromAny[A])
     extends Expanded[T, A] {
 
@@ -62,7 +62,7 @@ object Quote extends ProductReader[Quote[_]] {
 
   trait Expanded[T <: Txn[T], A] extends CaseDef.Expanded[T, A]
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Quote[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Quote[?] = {
     require (arity == 1 && adj == 1)
     val _in = in.readEx[Any]()
     val _fromAny: FromAny[Any] = in.readAdjunct()
@@ -78,7 +78,7 @@ final case class Quote[A](in: Ex[A])(implicit val fromAny: FromAny[A])
     new Quote.ExpandedImpl(in.expand[T])
 }
 
-object Var extends ProductReader[Var[_]] {
+object Var extends ProductReader[Var[?]] {
   def apply[A](init: Ex[A])(implicit from: FromAny[A]): Var[A] = Impl(init)
 
   def apply[A]()(implicit from: FromAny[A], default: HasDefault[A]): Var[A] =
@@ -91,8 +91,8 @@ object Var extends ProductReader[Var[_]] {
       sink.update(source())
   }
 
-  object Set extends ProductReader[Set[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[_] = {
+  object Set extends ProductReader[Set[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Set[?] = {
       require (arity == 2 && adj == 0)
       val _vr = in.readProductT[Var[Any]]()
       val _in = in.readEx[Any]()
@@ -108,8 +108,8 @@ object Var extends ProductReader[Var[_]] {
       new SetExpanded(vr.expand[T], in.expand[T])
   }
 
-  object Update extends ProductReader[Update[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[_] = {
+  object Update extends ProductReader[Update[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Update[?] = {
       require (arity == 2 && adj == 0)
       val _vr = in.readProductT[Var[Any]]()
       val _in = in.readEx[Any]()
@@ -127,8 +127,8 @@ object Var extends ProductReader[Var[_]] {
     }
   }
 
-  object Inc extends ProductReader[Inc[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Inc[_] = {
+  object Inc extends ProductReader[Inc[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Inc[?] = {
       require (arity == 1 && adj == 1)
       val _vr   = in.readProductT[Var[Any]]()
       implicit val _num: NumInt[Any] = in.readAdjunct()
@@ -146,8 +146,8 @@ object Var extends ProductReader[Var[_]] {
       new IncExpanded(vr.expand[T])
   }
 
-  object Dec extends ProductReader[Dec[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Dec[_] = {
+  object Dec extends ProductReader[Dec[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Dec[?] = {
       require (arity == 1 && adj == 1)
       val _vr   = in.readProductT[Var[Any]]()
       implicit val _num: NumInt[Any] = in.readAdjunct()
@@ -285,7 +285,7 @@ object Var extends ProductReader[Var[_]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Var[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Var[?] = {
     require (arity == 1 && adj == 1)
     val _init = in.readEx[Any]()
     val _fromAny: FromAny[Any] = in.readAdjunct()

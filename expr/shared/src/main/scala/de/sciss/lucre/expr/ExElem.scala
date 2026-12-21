@@ -138,7 +138,7 @@ object ExElem {
   }
 
   class RefMapIn(in0: DataInput) extends serial.RefMapIn[RefMapIn](in0) {
-    type Const  = graph.Const[_]
+    type Const  = graph.Const[?]
     type U      = Artifact.Value
 
     def readAct     (): Act     = readProductT()
@@ -166,7 +166,7 @@ object ExElem {
       r.read(this, key, arity, adj)
     }
 
-    override protected def readIdentifiedConst(): graph.Const[_] = {
+    override protected def readIdentifiedConst(): graph.Const[?] = {
       val value = readElem()
       graph.Const(value)
     }

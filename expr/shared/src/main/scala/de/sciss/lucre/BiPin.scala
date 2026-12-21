@@ -59,7 +59,7 @@ object BiPin extends Obj.Type {
   object Modifiable {
     /** Extractor to check if a `BiPin` is actually a `BiPin.Modifiable`. */
     def unapply[T <: Txn[T], A](v: BiPin[T, A]): Option[Modifiable[T, A]] = {
-      if (v.isInstanceOf[Modifiable[_, _]]) Some(v.asInstanceOf[Modifiable[T, A]]) else None
+      if (v.isInstanceOf[Modifiable[?, ?]]) Some(v.asInstanceOf[Modifiable[T, A]]) else None
     }
 
     def read[T <: Txn[T], A <: Elem[T]](in: DataInput)(implicit tx: T): Modifiable[T, A] =

@@ -23,7 +23,7 @@ object ITargets {
     import Txn.peer
 
     private[this] val connections = TMap.empty[IEvent[T, Any], List[IEvent[T, Any]]]
-    private[this] val reactions   = TMap.empty[IEvent[T, Any], List[Observer[T, _]]]
+    private[this] val reactions   = TMap.empty[IEvent[T, Any], List[Observer[T, ?]]]
 
     def children(parent: IEvent[T, Any])(implicit tx: T): List[IEvent[T, Any]] =
       connections.get(parent).getOrElse(Nil)

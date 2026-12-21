@@ -50,9 +50,9 @@ trait Mixin[Tx <: Txn[Tx]]
 
   final val fullCache: CacheMap.Durable[T, Int, Store[T, Int]] = DurableCacheMapImpl.newIntCache[T](varMap)
 
-  final protected val eventMap: IdentMap[T, Map[Int, List[Observer[T, _]]]] = {
+  final protected val eventMap: IdentMap[T, Map[Int, List[Observer[T, ?]]]] = {
     val map = InMemoryConfluentMap.newIntMap[T]
-    new InMemoryIdMapImpl[T, Map[Int, List[Observer[T, _]]]](map)
+    new InMemoryIdMapImpl[T, Map[Int, List[Observer[T, ?]]]](map)
   }
 
   private val global: GlobalState[T, D] =

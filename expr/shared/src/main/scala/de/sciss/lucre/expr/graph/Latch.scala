@@ -21,7 +21,7 @@ import de.sciss.lucre.{Caching, IChangeEvent, IExpr, IPull, IPush, ITargets, Txn
 
 import scala.concurrent.stm.Ref
 
-object Latch extends ProductReader[Latch[_]] {
+object Latch extends ProductReader[Latch[?]] {
   private final class Expanded[T <: Txn[T], A](in: IExpr[T, A], trig: ITrigger[T], tx0: T)
                                               (implicit protected val targets: ITargets[T])
     extends IExpr[T, A] with IChangeEventImpl[T, A] with Caching {
@@ -48,7 +48,7 @@ object Latch extends ProductReader[Latch[_]] {
       }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Latch[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Latch[?] = {
     require (arity == 2 && adj == 0)
     val _in   = in.readEx[Any]()
     val _trig = in.readTrig()

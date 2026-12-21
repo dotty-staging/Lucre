@@ -27,8 +27,8 @@ object InMemoryImpl {
 
     //    protected val idIntView: T => Ident[]
 
-    protected final val eventMap: IdentMap[T, Map[Int, scala.List[Observer[T, _]]]] =
-      IdentMapImpl[T, Map[Int, scala.List[Observer[T, _]]]] { implicit tx => id => id.!.id }
+    protected final val eventMap: IdentMap[T, Map[Int, scala.List[Observer[T, ?]]]] =
+      IdentMapImpl[T, Map[Int, scala.List[Observer[T, ?]]]] { implicit tx => id => id.!.id }
 
     private[lucre] final val attrMap: IdentMap[T, Obj.AttrMap[T]] =
       IdentMapImpl[T, Obj.AttrMap[T]] { implicit tx => id => id.!.id }

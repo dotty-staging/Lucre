@@ -271,8 +271,8 @@ object IPush {
     }
   }
 
-  private val currentPull = new ThreadLocal[IMap[Any, IPull[_]]]() {
-    override def initialValue(): IMap[Any, IPull[_]] = IMap.empty
+  private val currentPull = new ThreadLocal[IMap[Any, IPull[?]]]() {
+    override def initialValue(): IMap[Any, IPull[?]] = IMap.empty
   }
 
   def tryPull[T <: Exec[T], A](source: IEvent[T, A])(implicit tx: T): Option[A] =

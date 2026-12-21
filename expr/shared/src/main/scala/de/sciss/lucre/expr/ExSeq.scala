@@ -19,7 +19,7 @@ import de.sciss.lucre.expr.graph.{Ex, It, Obj}
 import de.sciss.lucre.impl.IChangeEventImpl
 import de.sciss.lucre.{Adjunct, IChangeEvent, IExpr, IPull, ITargets, ProductWithAdjuncts, Txn, expr}
 
-object ExSeq extends ProductReader[ExSeq[_]] {
+object ExSeq extends ProductReader[ExSeq[?]] {
   private final class Expanded[T <: Txn[T], A](elems: Seq[IExpr[T, A]])(implicit protected val targets: ITargets[T])
     extends IExpr[T, Seq[A]] with IChangeEventImpl[T, Seq[A]] {
 
@@ -75,8 +75,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object Count extends ProductReader[Count[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Count[_] = {
+  object Count extends ProductReader[Count[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Count[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -130,8 +130,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object DropWhile extends ProductReader[DropWhile[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): DropWhile[_] = {
+  object DropWhile extends ProductReader[DropWhile[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): DropWhile[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -177,8 +177,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object Exists extends ProductReader[Exists[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Exists[_] = {
+  object Exists extends ProductReader[Exists[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Exists[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -225,8 +225,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object Filter extends ProductReader[Filter[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Filter[_] = {
+  object Filter extends ProductReader[Filter[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Filter[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -273,8 +273,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object FilterNot extends ProductReader[FilterNot[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FilterNot[_] = {
+  object FilterNot extends ProductReader[FilterNot[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FilterNot[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -321,8 +321,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
   }
 
 
-  object Forall extends ProductReader[Forall[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Forall[_] = {
+  object Forall extends ProductReader[Forall[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Forall[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -368,8 +368,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object Find extends ProductReader[Find[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Find[_] = {
+  object Find extends ProductReader[Find[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Find[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -415,8 +415,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object FindLast extends ProductReader[FindLast[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FindLast[_] = {
+  object FindLast extends ProductReader[FindLast[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): FindLast[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -464,8 +464,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object IndexWhere extends ProductReader[IndexWhere[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IndexWhere[_] = {
+  object IndexWhere extends ProductReader[IndexWhere[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): IndexWhere[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -498,8 +498,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
       inValue.flatMap(_.peer[T].flatMap(bridge.tryParseObj(_)))
   }
 
-  object Select extends ProductReader[Select[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Select[_] = {
+  object Select extends ProductReader[Select[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): Select[?] = {
       require (arity == 1 && adj == 1)
       val _in = in.readEx[Seq[Obj]]()
       val _bridge: Obj.Bridge[Any] = in.readAdjunct()
@@ -534,8 +534,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object SelectFirst extends ProductReader[SelectFirst[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SelectFirst[_] = {
+  object SelectFirst extends ProductReader[SelectFirst[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): SelectFirst[?] = {
       require (arity == 1 && adj == 1)
       val _in = in.readEx[Seq[Obj]]()
       val _bridge: Obj.Bridge[Any] = in.readAdjunct()
@@ -585,8 +585,8 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  object TakeWhile extends ProductReader[TakeWhile[_]] {
-    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TakeWhile[_] = {
+  object TakeWhile extends ProductReader[TakeWhile[?]] {
+    override def read(in: RefMapIn, key: String, arity: Int, adj: Int): TakeWhile[?] = {
       require (arity == 3 && adj == 0)
       val _in = in.readEx[Seq[Any]]()
       val _it = in.readProductT[It[Any]]()
@@ -609,7 +609,7 @@ object ExSeq extends ProductReader[ExSeq[_]] {
     }
   }
 
-  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExSeq[_] = {
+  override def read(in: RefMapIn, key: String, arity: Int, adj: Int): ExSeq[?] = {
     require (arity == 1 && adj == 0)
     val _elems = in.readVec(in.readEx[Any]())
     new ExSeq(_elems: _*)

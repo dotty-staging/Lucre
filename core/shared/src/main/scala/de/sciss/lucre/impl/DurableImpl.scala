@@ -36,8 +36,8 @@ object DurableImpl {
 
     def store: DataStore
 
-    protected final val eventMap: IdentMap[T, Map[Int, scala.List[Observer[T, _]]]] =
-      IdentMapImpl[T, Map[Int, scala.List[Observer[T, _]]]] { implicit tx => id => id.!.id }
+    protected final val eventMap: IdentMap[T, Map[Int, scala.List[Observer[T, ?]]]] =
+      IdentMapImpl[T, Map[Int, scala.List[Observer[T, ?]]]] { implicit tx => id => id.!.id }
 
     private[this] val idCntVar = step { implicit tx =>
       val _id = store.get(_.writeInt(0))(_.readInt()).getOrElse(1)
